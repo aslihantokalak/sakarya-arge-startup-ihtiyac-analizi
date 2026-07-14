@@ -1,0 +1,121 @@
+openapi: 3.0.3
+info:
+  title: ArGe Köprü - İhtiyaç Bildirimi ve Eşleştirme API
+  description: >
+    Sakarya Arifiye bölgesindeki Ar-Ge/start-up/scale-up şirketlerinin ihtiyaç
+    bildirimi oluşturması ve eşleştirilmesi için önerilen API tasarımı.
+    Bu, bir iş analizi teslimatıdır; gerçek bir implementasyon değildir.
+  version: 0.1.0
+servers:
+  - url: https://api.arge-kopru.example/v1
+paths:
+  /needs:
+    post:
+      summary: Yeni ihtiyaç bildirimi oluşturur
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NeedRequestCreate'
+      responses:
+        '201':
+          description: Bildirim oluşturuldu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NeedRequest'
+        '400':
+          description: Zorunlu alan eksik veya geçersiz değer
+        '409':
+          description: Aynı kategori için 30 gün içinde açık bildirim mevcut (FR-03)
+    get:
+      summary: İhtiyaç bildirimlerini listeler (kurum temsilcisi paneli)
+      parameters:
+        - name: category
+          in: query
+          schema:
+            $ref: '#/components/schemas/NeedCategory'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [OPEN, AUTO_ROUTED, MATCHED, CLOSED]
+        - name: sort
+          in: query
+          description: Varsayılan aciliyete göre azalan sıralama (FR-04)
+          schema:
+            type: string
+            default: "-urgency"
+      responses:
+        '200':
+          description: Bildirim listesi
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NeedRequest'
+
+  /needs/{requestId}/status:
+    patch:
+      summary: Bildirim durumunu günceller (ör. Eşleştirildi)
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [MATCHED, CLOSED]
+      responses:
+        '200':
+          description: Durum güncellendi; MATCHED durumunda şirkete bildirim gönderilir (FR-05)
+
+components:
+  schemas:
+    NeedCategory:
+      type: string
+      enum: [HUMAN_RESOURCES, MENTORSHIP, INFRASTRUCTURE, FUNDING, SUPPLIER_PARTNER]
+
+    NeedRequestCreate:
+      type: object
+      required: [companyId, companyType, category, urgency]
+      properties:
+        companyId:
+          type: string
+        companyType:
+          type: string
+          enum: [RD, STARTUP, SCALEUP]
+        category:
+          $ref: '#/components/schemas/NeedCategory'
+        subCategory:
+          type: string
+        urgency:
+          type: string
+          enum: [LOW, MEDIUM, HIGH]
+        description:
+          type: string
+          maxLength: 1000
+
+    NeedRequest:
+      allOf:
+        - $ref: '#/components/schemas/NeedRequestCreate'
+        - type: object
+          properties:
+            requestId:
+              type: string
+            status:
+              type: string
+              enum: [OPEN, AUTO_ROUTED, MATCHED, CLOSED]
+            createdAt:
+              type: string
+              format: date-time

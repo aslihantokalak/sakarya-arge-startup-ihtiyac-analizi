@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "ArGe Köprü API",
+    "description": "İhtiyaç Bildirimi ve Eşleştirme API - test koleksiyonu (taslak, iş analizi teslimatı)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://api.arge-kopru.example/v1" }
+  ],
+  "item": [
+    {
+      "name": "TC-01 - Geçerli bildirim oluşturma",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/needs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyId\": \"C-001\",\n  \"companyType\": \"RD\",\n  \"category\": \"INFRASTRUCTURE\",\n  \"subCategory\": \"TEST_LAB\",\n  \"urgency\": \"HIGH\",\n  \"description\": \"EMC test laboratuvarına erişim ihtiyacı\"\n}"
+        }
+      }
+    },
+    {
+      "name": "TC-02 - Zorunlu alan eksik (category boş)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/needs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyId\": \"C-002\",\n  \"companyType\": \"STARTUP\",\n  \"category\": \"\",\n  \"urgency\": \"MEDIUM\"\n}"
+        }
+      }
+    },
+    {
+      "name": "TC-04 - Panelde kategoriye göre filtreleme",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/needs?category=HUMAN_RESOURCES&sort=-urgency"
+      }
+    },
+    {
+      "name": "TC-06 - Bildirimi Eşleştirildi durumuna alma",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/needs/R-1001/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"MATCHED\"\n}"
+        }
+      }
+    }
+  ]
+}
