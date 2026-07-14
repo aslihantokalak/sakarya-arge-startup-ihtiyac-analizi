@@ -1,6 +1,6 @@
 # ArGe Köprü — Sakarya Arifiye Bölgesi Ar-Ge & Start-up/Scale-up İhtiyaç Analizi
 
-> **Not (Önemli):** Bu depo, iş analistliği (Business Analyst) yetkinliklerini göstermek amacıyla hazırlanmış **kurgusal bir portföy projesidir**. İçindeki şirket adları, paydaş görüşmeleri ve veriler gerçek bir kuruma ait değildir; Sakarya Arifiye bölgesinde faaliyet gösterebilecek tipik bir Ar-Ge / start-up / scale-up şirketi profili baz alınarak **temsili (illustrative)** olarak oluşturulmuştur. Amaç, bölgedeki şirketlerin genel olarak karşılaşabileceği ihtiyaç ve boşlukları BA metodolojisiyle uçtan uca analiz etmektir.
+> Bu repo, iş analistliği (Business Analyst) yetkinliklerini göstermek amacıyla hazırlanmış **kurgusal bir portföy projesidir**. İçindeki şirket adları, paydaş görüşmeleri ve veriler gerçek bir kuruma ait değildir; Sakarya Arifiye bölgesinde faaliyet gösterebilecek tipik bir Ar-Ge / start-up / scale-up şirketi profili baz alınarak **temsili (illustrative)** olarak oluşturulmuştur. Amaç, bölgedeki şirketlerin genel olarak karşılaşabileceği ihtiyaç ve boşlukları BA metodolojisiyle uçtan uca analiz etmektir.
 
 ## 1. Giriş
 
