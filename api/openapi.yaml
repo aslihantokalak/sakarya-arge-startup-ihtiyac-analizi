@@ -2,9 +2,11 @@ openapi: 3.0.3
 info:
   title: ArGe Köprü - İhtiyaç Bildirimi ve Eşleştirme API
   description: >
-    Sakarya Arifiye bölgesindeki Ar-Ge/start-up/scale-up şirketlerinin ihtiyaç
-    bildirimi oluşturması ve eşleştirilmesi için önerilen API tasarımı.
-    Bu, bir iş analizi teslimatıdır; gerçek bir implementasyon değildir.
+    Sakarya bölgesindeki Ar-Ge/start-up/scale-up kurumlarının ihtiyaç bildirimi
+    oluşturması ve eşleştirilmesi için önerilen API tasarımı. Kategori enum'u,
+    MARKA'nın 2018 Sakarya Yerel Paydaş Toplantısı raporunda (bkz. ../data/SOURCES.md)
+    tespit edilen gerçek ihtiyaç kategorilerine dayanır. Bu, bir iş analizi
+    teslimatıdır; gerçek bir implementasyon değildir.
   version: 0.1.0
 servers:
   - url: https://api.arge-kopru.example/v1
@@ -84,7 +86,8 @@ components:
   schemas:
     NeedCategory:
       type: string
-      enum: [HUMAN_RESOURCES, MENTORSHIP, INFRASTRUCTURE, FUNDING, SUPPLIER_PARTNER]
+      description: MARKA 2018 raporunda tespit edilen gerçek ihtiyaç kategorileri (bkz. data/processed/marka_sakarya_ihtiyac_matrisi_2018.csv)
+      enum: [PRODUCT_VISIBILITY, EMPLOYMENT_MATCH, SOFTWARE_VISIBILITY, VOCATIONAL_TRAINING, ACADEMIA_INDUSTRY]
 
     NeedRequestCreate:
       type: object
@@ -94,7 +97,7 @@ components:
           type: string
         companyType:
           type: string
-          enum: [RD, STARTUP, SCALEUP]
+          enum: [RD, STARTUP, SCALEUP, SOFTWARE]
         category:
           $ref: '#/components/schemas/NeedCategory'
         subCategory:

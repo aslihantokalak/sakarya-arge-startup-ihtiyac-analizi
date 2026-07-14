@@ -1,27 +1,22 @@
-# ArGe Köprü — Sakarya Arifiye Bölgesi Ar-Ge & Start-up/Scale-up İhtiyaç Analizi
+# ArGe Köprü — Sakarya Bölgesi Ar-Ge & Start-up/Scale-up Sektörel İhtiyaç Analizi
 
-> Bu repo, iş analistliği (Business Analyst) yetkinliklerini göstermek amacıyla hazırlanmış **kurgusal bir portföy projesidir**. İçindeki şirket adları, paydaş görüşmeleri ve veriler gerçek bir kuruma ait değildir; Sakarya Arifiye bölgesinde faaliyet gösterebilecek tipik bir Ar-Ge / start-up / scale-up şirketi profili baz alınarak **temsili (illustrative)** olarak oluşturulmuştur. Amaç, bölgedeki şirketlerin genel olarak karşılaşabileceği ihtiyaç ve boşlukları BA metodolojisiyle uçtan uca analiz etmektir.
+> Bu repo, iş analistliği (Business Analyst) yetkinliklerini göstermek amacıyla hazırlanmış bir portföy projesidir. "İş talebi" anlatım çerçevesi (kim talep etti, hangi kurum adına) BA metodolojisini göstermek için kurgusaldır ve gerçek bir kurumu temsil etmez. **Ancak sektörel boşluk analizi artık gerçek, kaynağı belgelenmiş veriye dayanır**: TÜİK'in 2023 bölgesel Ar-Ge harcaması istatistiği ve MARKA'nın (Doğu Marmara Kalkınma Ajansı) 2018 Sakarya Yerel Paydaş Toplantısı raporu. Tüm kaynaklar, erişim tarihleri ve sınırlılıkları için bkz. [`data/SOURCES.md`](data/SOURCES.md). Test verileri (`testing/03-Test-Data.md`) ise API/UI testi amaçlı, kurgusal örnek verilerdir.
 
 ## 1. Giriş
 
-Sakarya'nın Arifiye ilçesi; Sakarya Üniversitesi'ne yakınlığı, OSB'lere ve lojistik koridorlara erişimi sayesinde Ar-Ge, start-up ve scale-up ölçeğindeki teknoloji şirketleri için potansiyel taşıyan bir bölgedir. Ancak bu şirketlerin nitelikli insan kaynağına, mentorluğa, test/laboratuvar altyapısına, finansmana ve doğru iş ortaklarına erişimi çoğunlukla dağınık, kişisel ağlara bağlı ve merkezi olmayan bir şekilde yürümektedir.
+Sakarya; Sakarya Üniversitesi'ne yakınlığı, OSB'lere ve lojistik koridorlara erişimi sayesinde Ar-Ge, start-up ve scale-up ölçeğindeki teknoloji şirketleri için potansiyel taşıyan bir bölgedir. TÜİK'in 2023 verisine göre Sakarya'nın da içinde bulunduğu TR42 bölgesi (Kocaeli, Sakarya, Düzce, Bolu, Yalova), Türkiye'nin toplam Ar-Ge harcamasının yalnızca %10,6'sını gerçekleştiriyor — Ankara (%29,7) ve İstanbul'un (%28,9) belirgin gerisinde. MARKA'nın 2018'de gerçek kurum temsilcileriyle yaptığı Sakarya paydaş toplantısında da bu durumun yapısal nedenleri (mesleki eğitim-sanayi uyumsuzluğu, akademi-sanayi işbirliği engelleri, dijital görünürlük eksikliği) doğrudan dile getirilmiştir.
 
-Bu proje; söz konusu ihtiyacı bir **iş analisti gözüyle** ele alır ve şu süreci uçtan uca gösterir: iş ihtiyacının analiz edilmesi → paydaş görüşmeleri → sektörel boşluk analizi → iş kuralları ve gereksinimlerin çıkarılması → çözüm önerisi (API tasarımı) → test senaryolarının hazırlanması.
+Bu proje; söz konusu ihtiyacı bir **iş analisti ve veri analisti gözüyle** ele alır ve şu süreci uçtan uca gösterir: gerçek kaynaklardan veri toplama → sektörel boşluk analizi (betimsel istatistik) → iş kuralları ve gereksinimlerin çıkarılması → çözüm önerisi (API tasarımı) → test senaryolarının hazırlanması.
 
 ## 2. Bu Projeyi Nasıl İncelemeli
 
-Dokümanları aşağıdaki sırayla okumanız önerilir:
-
-1. [`docs/Business-Request.md`](docs/Business-Request.md) — İş talebi nereden doğdu?
-2. [`docs/Stakeholder-Interview-01-Arge-Sirketi-Yoneticisi.md`](docs/Stakeholder-Interview-01-Arge-Sirketi-Yoneticisi.md)
-3. [`docs/Stakeholder-Interview-02-Startup-Kurucu-Ortagi.md`](docs/Stakeholder-Interview-02-Startup-Kurucu-Ortagi.md)
-4. [`docs/Stakeholder-Interview-03-Scaleup-Operasyon-Direktoru.md`](docs/Stakeholder-Interview-03-Scaleup-Operasyon-Direktoru.md)
-5. [`docs/Sector-Gap-Analysis.md`](docs/Sector-Gap-Analysis.md) — Bölgedeki sektörel boşluklar
-6. [`docs/Business-Analysis-Document.md`](docs/Business-Analysis-Document.md) — As-Is/To-Be, iş kuralları, gereksinimler
-7. [`testing/01-Test-Scenarios.md`](testing/01-Test-Scenarios.md)
-8. [`testing/02-Test-Cases.md`](testing/02-Test-Cases.md)
-9. [`testing/03-Test-Data.md`](testing/03-Test-Data.md)
-10. [`api/openapi.yaml`](api/openapi.yaml) — Önerilen eşleştirme servisinin API tasarımı
+1. [`data/SOURCES.md`](data/SOURCES.md) — Kullanılan gerçek veri kaynakları, erişim tarihleri, sınırlılıklar
+2. [`notebooks/sektorel_ihtiyac_analizi.ipynb`](notebooks/sektorel_ihtiyac_analizi.ipynb) — Betimsel analiz ve görselleştirme
+3. [`docs/Business-Request.md`](docs/Business-Request.md) — İş talebi çerçevesi
+4. [`docs/Sector-Gap-Analysis.md`](docs/Sector-Gap-Analysis.md) — Gerçek veriye dayalı sektörel boşluklar
+5. [`docs/Business-Analysis-Document.md`](docs/Business-Analysis-Document.md) — As-Is/To-Be, iş kuralları, gereksinimler
+6. [`testing/01-Test-Scenarios.md`](testing/01-Test-Scenarios.md) → [`02-Test-Cases.md`](testing/02-Test-Cases.md) → [`03-Test-Data.md`](testing/03-Test-Data.md)
+7. [`api/openapi.yaml`](api/openapi.yaml) — Önerilen eşleştirme servisinin API tasarımı
 
 ## 3. İçindekiler
 
@@ -29,27 +24,29 @@ Dokümanları aşağıdaki sırayla okumanız önerilir:
 - [Proje Kapsamı](#5-proje-kapsamı)
 - [Örnek İş Kuralları](#6-örnek-iş-kuralları)
 - [Repo Yapısı](#7-repo-yapısı)
-- [İş Analizi Dokümanları](#8-i̇ş-analizi-dokümanları)
-- [Test Dokümanları](#9-test-dokümanları)
-- [Doküman İlişkileri](#10-doküman-ilişkileri)
-- [Önerilen API](#11-önerilen-api)
-- [Kullanılan Yöntem ve Araçlar](#12-kullanılan-yöntem-ve-araçlar)
-- [Gelecek Geliştirmeler](#13-gelecek-geliştirmeler)
-- [Geliştiren](#14-geliştiren)
+- [Veri Katmanı](#8-veri-katmanı)
+- [İş Analizi Dokümanları](#9-i̇ş-analizi-dokümanları)
+- [Test Dokümanları](#10-test-dokümanları)
+- [Doküman İlişkileri](#11-doküman-ilişkileri)
+- [Önerilen API](#12-önerilen-api)
+- [Kullanılan Yöntem ve Araçlar](#13-kullanılan-yöntem-ve-araçlar)
+- [Gelecek Geliştirmeler](#14-gelecek-geliştirmeler)
+- [Geliştiren](#15-geliştiren)
 
 ## 4. Proje Genel Bakış
 
-Sakarya Arifiye bölgesindeki Ar-Ge/start-up/scale-up şirketlerinin; mentorluk, nitelikli işgücü, test-laboratuvar altyapısı, finansman ve tedarikçi/iş ortağı bulma ihtiyaçlarını tek bir noktadan bildirebildiği ve bölgedeki mevcut kaynaklarla (üniversite, teknokent, kalkınma ajansı, diğer şirketler) eşleştirilebildiği bir **İhtiyaç Bildirimi ve Eşleştirme Platformu** (ArGe Köprü) için iş analizi süreci bu depoda uçtan uca belgelenmiştir.
+Gerçek kaynaklardan (TÜİK, MARKA) tespit edilen sektörel boşluklara dayanarak; Sakarya bölgesindeki Ar-Ge/start-up/scale-up kurumlarının ürün/bilgi görünürlüğü, istihdam eşleştirme ve yerli yazılım görünürlüğü ihtiyaçlarını tek bir noktadan bildirebildiği ve bölgedeki mevcut kaynaklarla (üniversite, teknokent, kalkınma ajansı) eşleştirilebildiği bir **İhtiyaç Bildirimi ve Eşleştirme Platformu** (ArGe Köprü) için iş analizi süreci bu depoda uçtan uca belgelenmiştir.
 
 ## 5. Proje Kapsamı
 
 Bu projede tamamlanan teslimatlar:
 
+- [x] Gerçek, kaynağı belgelenmiş veri toplama (TÜİK, MARKA)
+- [x] Pandas ile betimsel istatistik ve görselleştirme (Jupyter notebook)
 - [x] İş talebinin (business request) analiz edilmesi
-- [x] 3 farklı paydaş persona ile görüşme dokümanları
-- [x] Bölgesel sektörel boşluk analizi
+- [x] Gerçek veriye dayalı sektörel boşluk analizi
 - [x] As-Is / To-Be süreç analizi
-- [x] İş kuralları ve fonksiyonel gereksinimler
+- [x] İş kuralları ve fonksiyonel gereksinimler (gerçek bulgulara izlenebilir şekilde bağlanmış)
 - [x] Kullanıcı hikayeleri ve kabul kriterleri
 - [x] Test senaryoları, test caseleri ve test verisi
 - [x] Önerilen çözüm için OpenAPI tasarımı
@@ -57,20 +54,26 @@ Bu projede tamamlanan teslimatlar:
 
 ## 6. Örnek İş Kuralları
 
-- Bir ihtiyaç bildirimi; şirket türü (Ar-Ge / Start-up / Scale-up), ihtiyaç kategorisi (İnsan Kaynağı, Mentorluk, Altyapı, Finansman, Tedarikçi/İş Ortağı) ve aciliyet seviyesi belirtilmeden oluşturulamaz.
-- Aynı şirket, aynı ihtiyaç kategorisinde 30 gün içinde yalnızca 1 açık bildirim oluşturabilir (spam/mükerrer bildirimi önlemek için).
-- Eşleştirme motoru, ihtiyaç kategorisi ve bölge (Arifiye/Sakarya merkez/çevre ilçeler) eşleşmesine göre önceliklendirme yapar.
-- Scale-up ölçeğindeki şirketlerin finansman ihtiyaçları otomatik olarak Kalkınma Ajansı temsilcisine bildirilir.
+- Bir ihtiyaç bildirimi; kurum türü, ihtiyaç kategorisi (Ürün/Bilgi Görünürlüğü, İstihdam Eşleştirme, Yerli Yazılım Görünürlüğü, Mesleki Eğitim/Danışmanlık, Akademi-Sanayi İşbirliği) ve aciliyet seviyesi belirtilmeden oluşturulamaz.
+- Aynı kurum, aynı ihtiyaç kategorisinde 30 gün içinde yalnızca 1 açık bildirim oluşturabilir.
+- "Ürün/Bilgi Görünürlüğü" kategorisindeki bildirimler herkese açık listelenir (MARKA raporu Tedbir 3).
+- "İstihdam Eşleştirme" kategorisindeki bildirimler otomatik olarak üniversite/meslek okulu temsilcisine yönlendirilir (MARKA raporu Tedbir 4).
 
 ## 7. Repo Yapısı
 
 ```
 sakarya-arge-startup-ihtiyac-analizi/
+├── data/
+│   ├── raw/
+│   │   └── marka_2018_sakarya_paydas_raporu.pdf
+│   ├── processed/
+│   │   ├── tuik_bolgesel_arge_harcamasi_2023.csv
+│   │   └── marka_sakarya_ihtiyac_matrisi_2018.csv
+│   └── SOURCES.md
+├── notebooks/
+│   └── sektorel_ihtiyac_analizi.ipynb
 ├── docs/
 │   ├── Business-Request.md
-│   ├── Stakeholder-Interview-01-Arge-Sirketi-Yoneticisi.md
-│   ├── Stakeholder-Interview-02-Startup-Kurucu-Ortagi.md
-│   ├── Stakeholder-Interview-03-Scaleup-Operasyon-Direktoru.md
 │   ├── Sector-Gap-Analysis.md
 │   └── Business-Analysis-Document.md
 ├── testing/
@@ -87,54 +90,58 @@ sakarya-arge-startup-ihtiyac-analizi/
 └── README.md
 ```
 
-## 8. İş Analizi Dokümanları
+## 8. Veri Katmanı
 
-- **Business-Request.md**: Projenin ortaya çıkış nedeni ve üst seviye iş ihtiyacı.
-- **Stakeholder-Interview-01/02/03**: Ar-Ge şirketi yöneticisi, start-up kurucu ortağı ve scale-up operasyon direktörü ile yapılan (kurgusal) görüşme notları.
-- **Sector-Gap-Analysis.md**: Görüşmelerden ve genel bölgesel gözlemlerden derlenen sektörel boşluklar; her boşluk için etki ve öncelik değerlendirmesi.
-- **Business-Analysis-Document.md**: As-Is/To-Be süreç akışları, iş kuralları, fonksiyonel/fonksiyonel olmayan gereksinimler, kullanıcı hikayeleri.
+- **data/raw/**: Arşivlenen kaynak belge (MARKA 2018 raporu, orijinal PDF).
+- **data/processed/**: pandas ile okunabilir CSV'ler — TÜİK bölgesel Ar-Ge harcaması ve MARKA ihtiyaç matrisi.
+- **data/SOURCES.md**: Her veri noktası için kaynak URL, erişim tarihi ve güvenilirlik/sınırlılık notu (veri analizinde şeffaflık için zorunlu).
+- **notebooks/**: CSV'leri yükleyip betimsel istatistik/görselleştirme yapan Jupyter notebook.
 
-## 9. Test Dokümanları
+## 9. İş Analizi Dokümanları
 
-- **01-Test-Scenarios.md**: MVP kapsamındaki "İhtiyaç Bildirimi Oluşturma ve Eşleştirme" akışı için yüksek seviye test senaryoları.
+- **Business-Request.md**: Projenin ortaya çıkış çerçevesi (kurgusal anlatım + gerçek kaynak referansları).
+- **Sector-Gap-Analysis.md**: TÜİK ve MARKA verisine dayalı, kaynak sayfası referanslı sektörel boşluk matrisi.
+- **Business-Analysis-Document.md**: As-Is/To-Be süreç akışları, gerçek boşluklara (G4/G5/G7) izlenebilir gereksinimler, iş kuralları, kullanıcı hikayeleri.
+
+## 10. Test Dokümanları
+
+- **01-Test-Scenarios.md**: MVP kapsamındaki akış için yüksek seviye test senaryoları.
 - **02-Test-Cases.md**: Senaryolardan türetilen adım adım test caseleri (pozitif/negatif).
-- **03-Test-Data.md**: Test caselerinde kullanılacak örnek veri setleri.
+- **03-Test-Data.md**: Test caselerinde kullanılacak kurgusal örnek veri setleri (gerçek kategori adlarıyla).
 
-## 10. Doküman İlişkileri
+## 11. Doküman İlişkileri
 
 ```
-Business-Request
-      │
-      ▼
-Stakeholder Interviews (01, 02, 03)
-      │
-      ▼
-Sector-Gap-Analysis  ──────► Business-Analysis-Document
-      │                              │
-      │                              ▼
-      │                     openapi.yaml (API tasarımı)
-      │                              │
-      ▼                              ▼
-      └───────────────►  Test-Scenarios → Test-Cases → Test-Data
+data/SOURCES.md ──► data/processed/*.csv ──► notebooks/sektorel_ihtiyac_analizi.ipynb
+                                │
+                                ▼
+Business-Request ──► Sector-Gap-Analysis ──► Business-Analysis-Document
+                                                      │
+                                                      ▼
+                                             openapi.yaml (API tasarımı)
+                                                      │
+                                                      ▼
+                              Test-Scenarios → Test-Cases → Test-Data
 ```
 
-## 11. Önerilen API
+## 12. Önerilen API
 
-`api/openapi.yaml` dosyası, ihtiyaç bildirimi oluşturma, listeleme ve eşleştirme için önerilen uç noktaları (endpoint) tanımlar. Bu, iş analizinin teknik ekibe nasıl aktarılacağını göstermek amacıyla eklenmiştir; gerçek bir implementasyon değildir.
+`api/openapi.yaml` dosyası, ihtiyaç bildirimi oluşturma, listeleme ve eşleştirme için önerilen uç noktaları tanımlar. Kategori enum'u, MARKA raporunda tespit edilen gerçek ihtiyaç kategorilerine dayanır. Bu, iş analizinin teknik ekibe nasıl aktarılacağını göstermek amacıyla eklenmiştir; gerçek bir implementasyon değildir.
 
-## 12. Kullanılan Yöntem ve Araçlar
+## 13. Kullanılan Yöntem ve Araçlar
 
-- İş analizi teknikleri: Paydaş görüşmesi, As-Is/To-Be analiz, Gap Analysis, MoSCoW önceliklendirme, Kullanıcı Hikayeleri
+- İş analizi teknikleri: As-Is/To-Be analiz, Gap Analysis, MoSCoW önceliklendirme, Kullanıcı Hikayeleri
+- Veri analizi: pandas, matplotlib (bkz. `notebooks/`)
 - Dokümantasyon: Markdown
 - API tasarımı: OpenAPI 3.0
 - Test yönetimi: Postman Collection (taslak)
 
-## 13. Gelecek Geliştirmeler
+## 14. Gelecek Geliştirmeler
 
-- Gerçek paydaş görüşmeleriyle bölgedeki mevcut kurumların (teknokent, kalkınma ajansı, üniversite) doğrulanması
-- Anket bazlı nicel ihtiyaç analizi eklenmesi
+- MARKA raporu 2018 tarihli; MARKA, SATSO veya Sakarya Teknokent ile 2026 tarihli güncel bir görüşme/anket yapılarak bulguların güncelliğinin doğrulanması
+- TÜİK'in tam 26 bölgelik Ar-Ge harcaması tablosunun data.tuik.gov.tr'den indirilip analize eklenmesi
 - MVP'nin düşük kodlu bir prototip (Figma/no-code) ile görselleştirilmesi
 
-## 14. Geliştiren
+## 15. Geliştiren
 
-Aslıhan Tokalak — İş Analizi Portföy Projesi
+Aslıhan Tokalak — İş Analizi & Veri Analizi Portföy Projesi

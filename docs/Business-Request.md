@@ -1,10 +1,10 @@
 # İş Talebi (Business Request)
 
-> Kurgusal senaryo — portföy amaçlı.
+> **Not:** "Talep sahibi" ve talebin anlatım çerçevesi (BA metodolojisini göstermek için) kurgusaldır. Ancak talebe konu olan sektörel ihtiyaçlar artık kurgusal değil — [`Sector-Gap-Analysis.md`](Sector-Gap-Analysis.md) içinde MARKA'nın 2018 Sakarya Yerel Paydaş Toplantısı raporuna ve TÜİK'in 2023 bölgesel Ar-Ge verisine dayanır (bkz. [`../data/SOURCES.md`](../data/SOURCES.md)).
 
 ## Talep Sahibi
 
-Sakarya Arifiye Bölgesel Kalkınma ve Girişimcilik Ofisi (kurgusal kurum)
+Sakarya Bölgesel Kalkınma ve Girişimcilik Ofisi (kurgusal kurum — gerçek bir kurumu temsil etmez)
 
 ## Talep Tarihi
 
@@ -18,9 +18,9 @@ Bölgemizdeki Ar-Ge, start-up ve scale-up ölçeğindeki teknoloji şirketleri s
 
 ## Talebin Kaynağı
 
-- Şirket ziyaretlerinde tekrar eden şikayetler
-- Teknokent ve üniversite işbirliği toplantılarında dile getirilen koordinasyon eksikliği
-- Bölgedeki start-up'ların kendi aralarında kurdukları enformel WhatsApp gruplarının varlığı (resmi bir kanalın olmadığının göstergesi)
+- **Gerçek kaynak:** MARKA'nın Mart 2018'de Sakarya'da düzenlediği geniş katılımlı yerel paydaş toplantısında, gerçek kurum temsilcileri tarafından zaten bir "portal/bilgi bankası" ve "istihdam eşleştirme" ihtiyacı dile getirilmiş, ancak bu tarihten bu yana (2026 itibarıyla) hayata geçirildiğine dair bir kayıt bulunamamıştır (bkz. `data/SOURCES.md`).
+- **Gerçek kaynak:** TÜİK 2023 verisine göre TR42 bölgesi (Sakarya'nın da içinde olduğu bölge) Ar-Ge harcamasında Ankara/İstanbul'un belirgin gerisinde (bkz. `data/processed/tuik_bolgesel_arge_harcamasi_2023.csv`).
+- *(Kurgusal çerçeve unsurları — BA senaryosu için):* Şirket ziyaretlerinde tekrar eden şikayetler; bölgedeki start-up'ların enformel WhatsApp gruplarının varlığı.
 
 ## Beklenen Çıktı
 

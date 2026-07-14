@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "ArGe Köprü API",
-    "description": "İhtiyaç Bildirimi ve Eşleştirme API - test koleksiyonu (taslak, iş analizi teslimatı)",
+    "description": "İhtiyaç Bildirimi ve Eşleştirme API - test koleksiyonu (taslak, iş analizi teslimatı). Kategori enum'u MARKA 2018 raporundaki gerçek ihtiyaç kategorilerine dayanır (bkz. data/SOURCES.md).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -9,14 +9,14 @@
   ],
   "item": [
     {
-      "name": "TC-01 - Geçerli bildirim oluşturma",
+      "name": "TC-01 - Geçerli bildirim oluşturma (Ürün/Bilgi Görünürlüğü)",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "url": "{{baseUrl}}/needs",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"companyId\": \"C-001\",\n  \"companyType\": \"RD\",\n  \"category\": \"INFRASTRUCTURE\",\n  \"subCategory\": \"TEST_LAB\",\n  \"urgency\": \"HIGH\",\n  \"description\": \"EMC test laboratuvarına erişim ihtiyacı\"\n}"
+          "raw": "{\n  \"companyId\": \"C-001\",\n  \"companyType\": \"RD\",\n  \"category\": \"PRODUCT_VISIBILITY\",\n  \"urgency\": \"HIGH\",\n  \"description\": \"Yüksek katma değerli ürün için alıcı/yatırımcı görünürlüğü ihtiyacı\"\n}"
         }
       }
     },
@@ -28,19 +28,31 @@
         "url": "{{baseUrl}}/needs",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"companyId\": \"C-002\",\n  \"companyType\": \"STARTUP\",\n  \"category\": \"\",\n  \"urgency\": \"MEDIUM\"\n}"
+          "raw": "{\n  \"companyId\": \"C-002\",\n  \"companyType\": \"SOFTWARE\",\n  \"category\": \"\",\n  \"urgency\": \"MEDIUM\"\n}"
         }
       }
     },
     {
-      "name": "TC-04 - Panelde kategoriye göre filtreleme",
+      "name": "TC-04 - Panelde kategoriye göre filtreleme (Yerli Yazılım Görünürlüğü)",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/needs?category=HUMAN_RESOURCES&sort=-urgency"
+        "url": "{{baseUrl}}/needs?category=SOFTWARE_VISIBILITY&sort=-urgency"
       }
     },
     {
-      "name": "TC-06 - Bildirimi Eşleştirildi durumuna alma",
+      "name": "TC-06 - İstihdam eşleştirme bildirimi oluşturma",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/needs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyId\": \"C-003\",\n  \"companyType\": \"SCALEUP\",\n  \"category\": \"EMPLOYMENT_MATCH\",\n  \"urgency\": \"HIGH\",\n  \"description\": \"Orta kademe nitelikli personel ihtiyacı\"\n}"
+        }
+      }
+    },
+    {
+      "name": "TC-07 - Bildirimi Eşleştirildi durumuna alma",
       "request": {
         "method": "PATCH",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
